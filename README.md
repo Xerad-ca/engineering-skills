@@ -1,5 +1,8 @@
 # Engineering Skills
 
+[![CI](https://github.com/Xerad-ca/engineering-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Xerad-ca/engineering-skills/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Agent skills are short checklists that an AI coding agent loads when a task matches. This repo has eight of them, for debugging, testing, release review and ML work. They are written by [Xerad](https://xerad.ca).
 
 ## Skills
