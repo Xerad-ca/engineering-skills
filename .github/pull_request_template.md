@@ -7,4 +7,4 @@
 - [ ] `python3 scripts/check_skills.py` passes.
 - [ ] This pull request changes one skill, or makes one fix.
 - [ ] It has no secrets and no real customer data.
-- [ ] The skill's description says when to use it.
+- [ ] If you changed a skill, its description still says when to use it.

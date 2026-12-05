@@ -1,7 +1,7 @@
 // Renders each assets/src/*.html to its PNG in assets/.
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const require = createRequire(import.meta.url);
 const { chromium } = (() => {
@@ -19,17 +19,15 @@ const only = process.argv.slice(2); // optional: names to render, e.g. banner-da
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 for (const j of jobs.filter((x) => !only.length || only.some((n) => x.html.startsWith(n)))) {
   const page = await browser.newPage({ viewport: { width: j.w, height: j.h }, deviceScaleFactor: j.scale });
-  await page.goto("file://" + join(src, j.html), { waitUntil: "networkidle" });
+  await page.goto(pathToFileURL(join(src, j.html)).href, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
-  // Fail loudly if the web fonts did not load.
-  const fonts = await page.evaluate(() => ({
-    inter: document.fonts.check("500 72px Inter"),
-    mono: document.fonts.check("400 17px 'JetBrains Mono'"),
-    loaded: [...document.fonts].filter((f) => f.status === "loaded").map((f) => `${f.family} ${f.weight}`),
-  }));
-  if (!fonts.inter || !fonts.mono || fonts.loaded.length === 0) throw new Error(`${j.html}: fonts missing ${JSON.stringify(fonts)}`);
+  // Fail loudly unless both web fonts loaded; fonts.check() returns true on a failed load.
+  const loaded = await page.evaluate(() =>
+    [...document.fonts].filter((f) => f.status === "loaded").map((f) => `${f.family.replace(/["']/g, "")} ${f.weight}`));
+  const has = (family) => loaded.some((s) => s.startsWith(family + " "));
+  if (!has("Inter") || !has("JetBrains Mono")) throw new Error(`${j.html}: fonts missing, loaded: ${JSON.stringify(loaded)}`);
   await page.locator("#frame").screenshot({ path: join(src, "..", j.png), omitBackground: j.transparent });
-  console.log(`${j.png}  fonts: ${[...new Set(fonts.loaded)].join(", ")}`);
+  console.log(`${j.png}  fonts: ${[...new Set(loaded)].join(", ")}`);
   await page.close();
 }
 await browser.close();

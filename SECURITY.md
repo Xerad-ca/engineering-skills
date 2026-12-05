@@ -6,6 +6,8 @@ Use GitHub's private vulnerability reporting:
 
 https://github.com/Xerad-ca/engineering-skills/security/advisories/new
 
+No GitHub account? Email admin@xerad.ca instead.
+
 Please do not report a security problem in a public issue, a pull request, or a discussion. A public report shows the problem to everyone before it is fixed.
 
 ## What counts

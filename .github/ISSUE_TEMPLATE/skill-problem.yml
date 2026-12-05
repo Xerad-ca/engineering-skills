@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Do not report security problems here. Use the private report link on the issue chooser page, or see SECURITY.md.
+        Do not report security problems here. [Report them privately](https://github.com/Xerad-ca/engineering-skills/security/advisories/new) instead.
         Leave out secrets and real customer data.
   - type: dropdown
     id: skill
