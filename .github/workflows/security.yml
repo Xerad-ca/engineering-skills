@@ -1,0 +1,55 @@
+name: Security Scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  schedule:
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to the same ref cancels the running scan.
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # gitleaks scans full history, not just the diff
+
+      # Blocking. Uses the image because the gitleaks action needs a licence key.
+      # -w /repo is needed so gitleaks finds .gitleaksignore in its working directory.
+      - name: Secret scan — gitleaks (full history, blocking)
+        run: |
+          docker run --rm -w /repo -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            detect --source /repo --redact --no-banner --exit-code 1
+
+      # Advisory: findings show in the job log and never fail the job.
+      - name: SAST — semgrep community rulesets (advisory)
+        if: ${{ !cancelled() }}
+        run: |
+          # Pinned version; an install failure must not fail the job.
+          pipx install semgrep==1.172.0 || { echo "::warning::SAST did not run this run — semgrep==1.172.0 failed to install, so no SAST findings were produced for this commit."; exit 0; }
+          semgrep scan --config p/ci --config p/owasp-top-ten --metrics=off || true
+
+      - name: Dependencies + Dockerfile misconfig — trivy (advisory)
+        if: ${{ !cancelled() }}
+        run: |
+          # Installer pinned to the same tag as the binary.
+          curl -sSfL https://raw.githubusercontent.com/aquasecurity/trivy/v0.73.0/contrib/install.sh \
+            | sh -s -- -b "$RUNNER_TEMP/trivy-bin" v0.73.0
+          "$RUNNER_TEMP/trivy-bin/trivy" fs \
+            --scanners vuln,misconfig \
+            --severity HIGH,CRITICAL \
+            --ignore-unfixed \
+            --exit-code 0 \
+            .

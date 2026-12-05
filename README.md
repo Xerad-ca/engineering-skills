@@ -1,0 +1,39 @@
+# Engineering Skills
+
+Agent skills are short checklists that an AI coding agent loads when a task matches. This repo has eight of them, for debugging, testing, release review and ML work. They are written by [Xerad](https://xerad.ca).
+
+## Skills
+
+| Skill | Use it when |
+|---|---|
+| [diagnose-container-runtime](skills/diagnose-container-runtime/SKILL.md) | A container fails to pull, start, take traffic, keep files, or reach a dependency. |
+| [evaluate-rag](skills/evaluate-rag/SKILL.md) | A RAG answer misses evidence or cites the wrong source, or you are comparing changes to chunking, indexing, reranking or context. |
+| [investigate-model-drift](skills/investigate-model-drift/SKILL.md) | A drift alert fires, score distributions shift, or users report worse predictions after a release or a data change. |
+| [plan-repo-layout](skills/plan-repo-layout/SKILL.md) | You are adding a service, starting a Python AI project, or moving code across package boundaries. |
+| [review-agent-tools](skills/review-agent-tools/SKILL.md) | An LLM agent's tool gains write access, retries a side effect, or reports it is done. |
+| [review-release-pipeline](skills/review-release-pipeline/SKILL.md) | A CI/CD change could skip checks, an image might be rebuilt after testing, or a rollout needs a promote or roll back call. |
+| [test-workflow-boundaries](skills/test-workflow-boundaries/SKILL.md) | A change crosses an API, adapter, database, background job or public route, and local tests pass but users still see wrong behavior. |
+| [validate-ml-pipeline](skills/validate-ml-pipeline/SKILL.md) | You are reproducing an experiment, chasing stale or misordered outputs, or deciding if a model passes its evaluation gate. |
+
+## Install
+
+Claude Code, for you on every project:
+
+```bash
+git clone https://github.com/Xerad-ca/engineering-skills.git
+cp -r engineering-skills/skills/* ~/.claude/skills/
+```
+
+Claude Code, for one project: copy the skill folders into `<project>/.claude/skills/`.
+
+Other agents that read `.agents/skills/` (for example Codex or OpenCode): copy the skill folders into `<project>/.agents/skills/`.
+
+To use only one skill, copy just its folder, such as `skills/evaluate-rag`.
+
+## Contributing
+
+Pull requests are welcome. Run `python3 scripts/check_skills.py` before you open one.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
