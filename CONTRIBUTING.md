@@ -26,13 +26,13 @@ The rules:
 
 - **The folder name is the skill name.** The `name` field must match the folder. Use lowercase words joined by hyphens, at most 64 characters.
 - **The `description` says when to use the skill.** It is how an agent decides to load it. It is at most 1024 characters.
-- **Keep `name` and `description` on one line each.** The check only reads single-line values.
+- **Keep `name` and `description` on one line each.** The check rejects multi-line values (`>` or `|`).
 - **The body is short numbered steps.** Four steps is the norm. Each step says what to do and what to look for.
 - **The body ends with one concrete example.** Start it with a bold **Example.** and describe one real-looking situation.
 - **Write plain and specific.** Name the thing to check. Skip advice that fits any task.
 - **Keep secrets and real customer data out.** Use made-up values in examples.
 - **One file per skill.** A skill folder holds `SKILL.md` and nothing else.
-- **A new skill needs two more edits.** Add a row to the table in `README.md`, and add its name to the dropdown in `.github/ISSUE_TEMPLATE/skill-problem.yml`.
+- **A new skill needs two more edits.** Add a row to the table in `README.md`, and add its name to the dropdown in `.github/ISSUE_TEMPLATE/skill-problem.yml`. The check fails if you miss one.
 
 ## Check your change
 
@@ -42,7 +42,7 @@ Run this from the repo root before you open a pull request:
 python3 scripts/check_skills.py
 ```
 
-It checks the frontmatter, the name, the description length, that the body is not empty, and that the folder holds only `SKILL.md`. It prints `OK: <n> skills` when all is well. CI runs the same check.
+It checks the frontmatter, the name, the description length, that the body is not empty, and that the folder holds only `SKILL.md`. It also checks that every skill has a row in the `README.md` table and an option in the issue form dropdown, and that neither lists a skill with no folder. It prints `OK: <n> skills` when all is well. CI runs the same check.
 
 ## Open a pull request
 
