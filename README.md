@@ -38,6 +38,31 @@ Other agents that read `.agents/skills/` (for example Codex or OpenCode): copy t
 
 To use only one skill, copy just its folder, such as `skills/evaluate-rag`.
 
+## Point your agent at them from AGENTS.md or CLAUDE.md
+
+Agents with skill support pick a skill by its description, so they can miss one when the task is worded differently. A few lines in your project's instruction file tell the agent when each skill applies. They also let agents without skill support read the files directly.
+
+Most agents (Codex, OpenCode, Cursor, Gemini CLI and others) read `AGENTS.md`. Add a section like this, and list only the skills you installed:
+
+```markdown
+## Skills
+
+Before you start one of these tasks, read the skill file and follow it:
+
+- Fixing review findings or wrapping up a PR: `.agents/skills/close-pr-review-loop/SKILL.md`
+- Merging, shipping or deploying: `.agents/skills/promote-through-staging/SKILL.md`
+- Adding or changing an agent tool: `.agents/skills/review-agent-tools/SKILL.md`
+- Writing tests for a change that crosses an API, database or job: `.agents/skills/test-workflow-boundaries/SKILL.md`
+```
+
+Claude Code reads `CLAUDE.md`, not `AGENTS.md`. Use the same list with `.claude/skills/` paths, or name the skill instead of the path, such as "use the `promote-through-staging` skill". If you keep one shared file, add this line to `CLAUDE.md` to import it:
+
+```markdown
+@AGENTS.md
+```
+
+The paths must match where you copied the skills. For skills installed in `~/.claude/skills/`, use that path.
+
 ## Contributing
 
 Pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and run `python3 scripts/check_skills.py` before you open one.
