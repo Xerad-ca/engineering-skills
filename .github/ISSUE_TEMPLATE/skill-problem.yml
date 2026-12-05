@@ -12,10 +12,12 @@ body:
     attributes:
       label: Which skill?
       options:
+        - close-pr-review-loop
         - diagnose-container-runtime
         - evaluate-rag
         - investigate-model-drift
         - plan-repo-layout
+        - promote-through-staging
         - review-agent-tools
         - review-release-pipeline
         - test-workflow-boundaries
