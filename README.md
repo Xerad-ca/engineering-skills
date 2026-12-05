@@ -12,12 +12,12 @@ Agent skills are short checklists that an AI coding agent loads when a task matc
 
 | Skill | Use it when |
 |---|---|
-| [close-pr-review-loop](skills/close-pr-review-loop/SKILL.md) | A reviewer posted findings, fixes were pushed since the last review, or someone asks to wrap up a PR with open comments. |
+| [close-pr-review-loop](skills/close-pr-review-loop/SKILL.md) | A reviewer posted findings, fixes were pushed since the last review, or someone asks to wrap up a PR with open review comments. |
 | [diagnose-container-runtime](skills/diagnose-container-runtime/SKILL.md) | A container fails to pull, start, take traffic, keep files, or reach a dependency. |
 | [evaluate-rag](skills/evaluate-rag/SKILL.md) | A RAG answer misses evidence or cites the wrong source, or you are comparing changes to chunking, indexing, reranking or context. |
 | [investigate-model-drift](skills/investigate-model-drift/SKILL.md) | A drift alert fires, score distributions shift, or users report worse predictions after a release or a data change. |
 | [plan-repo-layout](skills/plan-repo-layout/SKILL.md) | You are adding a service, starting a Python AI project, or moving code across package boundaries. |
-| [promote-through-staging](skills/promote-through-staging/SKILL.md) | Someone says merge or ship it, a merge might release to production, or changes should pass through staging first. |
+| [promote-through-staging](skills/promote-through-staging/SKILL.md) | Someone says merge, ship it or deploy, or a merge might release to production or to staging. |
 | [review-agent-tools](skills/review-agent-tools/SKILL.md) | An LLM agent's tool gains write access, retries a side effect, or reports it is done. |
 | [review-release-pipeline](skills/review-release-pipeline/SKILL.md) | A CI/CD change could skip checks, an image might be rebuilt after testing, or a rollout needs a promote or roll back call. |
 | [test-workflow-boundaries](skills/test-workflow-boundaries/SKILL.md) | A change crosses an API, adapter, database, background job or public route, and local tests pass but users still see wrong behavior. |
