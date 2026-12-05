@@ -1,0 +1,46 @@
+name: Skill problem
+description: An agent followed a skill and did the wrong thing, or a skill is wrong or unclear.
+title: "[Skill problem] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security problems here. [Report them privately](https://github.com/Xerad-ca/engineering-skills/security/advisories/new) instead.
+        Leave out secrets and real customer data.
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Which skill?
+      options:
+        - diagnose-container-runtime
+        - evaluate-rag
+        - investigate-model-drift
+        - plan-repo-layout
+        - review-agent-tools
+        - review-release-pipeline
+        - test-workflow-boundaries
+        - validate-ml-pipeline
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What did the agent do?
+      description: Describe the task you gave it and what it did.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should it have done?
+      description: If you know which step caused the problem, name it.
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent or tool used
+      description: For example, the agent name and version.
+    validations:
+      required: false

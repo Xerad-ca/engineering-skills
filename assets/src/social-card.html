@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Render: 1280x640, deviceScaleFactor 1, opaque, screenshot #frame -> ../social-card.png -->
+<title>Engineering Skills social card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  /* Xerad brand colours */
+  :root {
+    --bg: #FAFAF7;          /* Bone */
+    --surface: #FFFFFF;     /* Paper */
+    --ink: #111111;
+    --ink-soft: #2A2A28;
+    --ink-mid: #4A4A45;
+    --ink-muted: #6E6E68;
+    --ink-faint: #A0A098;
+    --rule: #E5E3DC;
+    --accent: #B8761F;      /* Amber */
+    --sans: 'Inter', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { -webkit-font-smoothing: antialiased; background: var(--bg); }
+
+  /* Key content stays inside the central 1200x560 safe area (40px inset) */
+  #frame {
+    position: relative;
+    width: 1280px;
+    height: 640px;
+    overflow: hidden;
+    background: var(--bg);
+    font-family: var(--sans);
+    color: var(--ink);
+  }
+
+  .logo { position: absolute; left: 80px; top: 80px; height: 56px; width: auto; display: block; }
+
+  h1 {
+    position: absolute;
+    left: 76px;
+    top: 176px;
+    font-weight: 500;
+    font-size: 104px;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+  .line {
+    position: absolute;
+    left: 80px;
+    top: 408px;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--ink-soft);
+  }
+  .url {
+    position: absolute;
+    left: 80px;
+    bottom: 80px;
+    font-family: var(--mono);
+    font-size: 22px;
+    line-height: 28px;
+    color: var(--ink-mid);
+  }
+
+  /* A page of a real SKILL.md, cropped by the frame */
+  .sheet {
+    position: absolute;
+    left: 760px;
+    top: 80px;
+    width: 620px;
+    height: 640px;
+    background: var(--surface);
+    border: 1.5px solid var(--rule);
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-size: 20px;
+    line-height: 32px;
+    color: var(--ink-muted);
+  }
+  .sheet .file {
+    padding: 0 32px;
+    height: 52px;
+    line-height: 52px;
+    font-size: 18px;
+    color: var(--ink-mid);
+    border-bottom: 1.5px solid var(--rule);
+  }
+  .sheet .body { position: relative; padding: 16px 32px; }
+  .sheet .body > div { white-space: pre; height: 32px; }
+  .fence { color: var(--ink-faint); }
+  .key { color: var(--ink-muted); }
+  .val { color: var(--ink); font-weight: 500; }
+  .txt { color: var(--ink-soft); }
+  .h { color: var(--ink); font-weight: 500; }
+  /* Amber margin mark: the description line is what makes an agent load the skill */
+  .mark { position: relative; }
+  .mark::before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 4px;
+    width: 4px;
+    height: 24px;
+    background: var(--accent);
+  }
+</style>
+</head>
+<body>
+<div id="frame">
+  <!-- Xerad logo: logo-full-light.svg from the Xerad site (ink mark, for light surfaces), canvas rect omitted -->
+  <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" role="img" aria-label="Xerad">
+    <rect width="120" height="120" rx="18.75" fill="#111111"/>
+    <g fill="#FAFAF7">
+      <rect x="50.625" y="18.75" width="18.75" height="82.5" transform="rotate(45 60 60)"/>
+      <rect x="50.625" y="18.75" width="18.75" height="82.5" transform="rotate(-45 60 60)"/>
+    </g>
+    <rect x="90" y="52.5" width="15" height="15" fill="#B8761F" transform="rotate(45 97.5 60)"/>
+    <text x="144" y="82" font-family="'Inter', 'Segoe UI', sans-serif" font-weight="500" font-size="64" letter-spacing="-2.4" fill="#111111">Xerad</text>
+    <rect x="319" y="68" width="14" height="14" fill="#B8761F"/>
+  </svg>
+
+  <h1>Engineering<br>Skills</h1>
+  <p class="line">Agent skills for debugging, testing,<br>release review and ML work.</p>
+  <p class="url">github.com/Xerad-ca/engineering-skills</p>
+
+  <div class="sheet" aria-hidden="true">
+    <div class="file">SKILL.md</div>
+    <div class="body"><div><span class="fence">---</span></div><div><span class="key">name:</span> <span class="val">review-release-pipeline</span></div><div class="mark"><span class="key">description:</span> <span class="txt">Review CI/CD changes and release readiness when checks can be skipped</span></div><div><span class="fence">---</span></div><div> </div><div><span class="h"># Review Release Pipeline</span></div><div> </div><div><span class="txt">1. Identify the candidate commit, target environment</span></div><div><span class="txt">2. Trace the tested artifact across runners to deployment</span></div><div><span class="txt">3. For infrastructure changes, confirm the account and stack</span></div><div><span class="txt">4. Give a release verdict grounded in the run, artifact identity</span></div><div> </div><div><span class="txt">**Example.** CI tests the amd64 variant while production runs arm64</span></div></div>
+  </div>
+</div>
+</body>
+</html>

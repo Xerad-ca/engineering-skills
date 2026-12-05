@@ -1,9 +1,12 @@
-# Engineering Skills
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+  <img alt="Xerad Engineering Skills: agent skills for debugging, testing, release review and ML work" src="assets/banner-light.png">
+</picture>
 
 [![CI](https://github.com/Xerad-ca/engineering-skills/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/Xerad-ca/engineering-skills/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Agent skills are short checklists that an AI coding agent loads when a task matches. This repo has eight of them, for debugging, testing, release review and ML work. They are written by [Xerad](https://xerad.ca).
+Agent skills are short checklists that an AI coding agent loads when a task matches. This repo has skills for debugging, testing, release review and ML work. They are written by [Xerad](https://xerad.ca).
 
 ## Skills
 
@@ -35,7 +38,9 @@ To use only one skill, copy just its folder, such as `skills/evaluate-rag`.
 
 ## Contributing
 
-Pull requests are welcome. Run `python3 scripts/check_skills.py` before you open one.
+Pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and run `python3 scripts/check_skills.py` before you open one.
+
+To report a security problem, follow [SECURITY.md](SECURITY.md). Please don't open a public issue for it.
 
 ## License
 
