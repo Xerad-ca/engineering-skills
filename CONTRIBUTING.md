@@ -26,7 +26,7 @@ The rules:
 
 - **The folder name is the skill name.** The `name` field must match the folder. Use lowercase words joined by hyphens, at most 64 characters.
 - **The `description` says when to use the skill.** It is how an agent decides to load it. It is at most 1024 characters.
-- **Keep `name` and `description` on one line each.** The check rejects multi-line values (`>` or `|`).
+- **Keep `name` and `description` on one line each.** The check rejects any value that spans more than one line: a `>` or `|` block, or an indented continuation line.
 - **The body is short numbered steps.** Four steps is the norm. Each step says what to do and what to look for.
 - **The body ends with one concrete example.** Start it with a bold **Example.** and describe one real-looking situation.
 - **Write plain and specific.** Name the thing to check. Skip advice that fits any task.
@@ -42,7 +42,7 @@ Run this from the repo root before you open a pull request:
 python3 scripts/check_skills.py
 ```
 
-It checks the frontmatter, the name, the description length, that the body is not empty, and that the folder holds only `SKILL.md`. It also checks that every skill has a row in the `README.md` table and an option in the issue form dropdown, and that neither lists a skill with no folder. It prints `OK: <n> skills` when all is well. CI runs the same check.
+It checks the frontmatter, the name, the description length, that the body is not empty, and that the folder holds only `SKILL.md`. It also checks that every skill has a row in the `README.md` table and an option in the issue form dropdown, and that neither lists a skill with no folder or lists one twice. Each README row's link text must match its link. It prints `OK: <n> skills` when all is well. CI runs the same check.
 
 ## Open a pull request
 

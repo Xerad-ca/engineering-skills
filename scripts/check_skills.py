@@ -2,27 +2,36 @@
 """Check that every skills/<name>/SKILL.md is well formed."""
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-README_ROW_RE = re.compile(r"^\|\s*\[[^\]]*\]\(skills/([^/)]+)/SKILL\.md\)")
+README_ROW_RE = re.compile(r"^\|\s*\[([^\]]*)\]\(skills/([^/)]+)/SKILL\.md\)")
+COMMENT_RE = re.compile(r"(^|\s)#.*$")
 README = Path("README.md")
 DROPDOWN = Path(".github/ISSUE_TEMPLATE/skill-problem.yml")
 
 
 def parse(text):
-    """Return (frontmatter dict, body), or None if there is no closed block."""
+    """Return (fields, body, multi-line keys), or None if there is no closed block."""
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         return None
     for i, line in enumerate(lines[1:], 1):
         if line.strip() == "---":
-            fields = {}
+            fields, multi, last = {}, set(), None
             for raw in lines[1:i]:
+                if not raw.strip():
+                    continue
+                if raw.startswith((" ", "\t")):
+                    if last in ("name", "description"):
+                        multi.add(last)
+                    continue
                 key, sep, value = raw.partition(":")
-                if sep and not raw.startswith((" ", "\t")):
-                    fields[key.strip()] = value.strip()
-            return fields, "\n".join(lines[i + 1:])
+                last = key.strip() if sep else None
+                if sep:
+                    fields[last] = value.strip()
+            return fields, "\n".join(lines[i + 1:]), multi
     return None
 
 
@@ -33,10 +42,10 @@ def check(folder):
     parsed = parse(path.read_text(encoding="utf-8"))
     if parsed is None:
         return [f"{path}: no frontmatter block closed by ---"]
-    fields, body = parsed
+    fields, body, multi = parsed
     errors = []
     for key in ("name", "description"):
-        if fields.get(key, "").startswith((">", "|")):
+        if key in multi or fields.get(key, "").startswith((">", "|")):
             errors.append(f"{path}: {key} must be on one line")
     name = fields.get("name", "").strip("\"'")
     desc = fields.get("description", "").strip("\"'")
@@ -52,17 +61,24 @@ def check(folder):
     return errors
 
 
+def readme_rows():
+    """(link text, skill name) for each row in the README table."""
+    lines = README.read_text(encoding="utf-8").splitlines()
+    return [m.groups() for m in map(README_ROW_RE.match, lines) if m]
+
+
 def readme_names():
     """Skill names that have a row in the README table."""
-    lines = README.read_text(encoding="utf-8").splitlines()
-    return [m.group(1) for m in map(README_ROW_RE.match, lines) if m]
+    return [name for _, name in readme_rows()]
 
 
 def dropdown_names():
     """Skill names in the issue form dropdown, without 'other'."""
     names, in_skill, in_options = [], False, False
     for raw in DROPDOWN.read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
+        line = COMMENT_RE.sub("", raw).strip()
+        if not line:
+            continue
         if line.startswith("- type:"):
             in_skill = in_options = False
         elif line == "id: skill":
@@ -71,7 +87,7 @@ def dropdown_names():
             in_options = True
         elif in_options and line.startswith("- "):
             names.append(line[2:].strip().strip("\"'"))
-        elif in_options and line:
+        elif in_options:
             in_options = False
     return [n for n in names if n != "other"]
 
@@ -84,9 +100,13 @@ def drift(folders):
         if not path.is_file():
             errors.append(f"{path}: missing")
             continue
-        names = set(listed())
+        listed_names = listed()
+        errors += [f"{path}: skill '{n}' is listed more than once" for n, c in sorted(Counter(listed_names).items()) if c > 1]
+        names = set(listed_names)
         errors += [f"{path}: skill '{n}' is missing from {where}" for n in sorted(have - names)]
         errors += [f"{path}: '{n}' in {where} has no folder in skills/" for n in sorted(names - have)]
+    if README.is_file():
+        errors += [f"{README}: row text '{t}' does not match its link 'skills/{n}/SKILL.md'" for t, n in readme_rows() if t != n]
     return errors
 
 
