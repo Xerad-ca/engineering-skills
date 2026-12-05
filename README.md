@@ -50,7 +50,7 @@ Add a section like this to `AGENTS.md`. List only the skills you installed, and 
 Before you start one of these tasks, read the skill file and follow it:
 
 - Fixing review findings or wrapping up a PR: `.agents/skills/close-pr-review-loop/SKILL.md`
-- Merging, shipping or deploying: `.agents/skills/promote-through-staging/SKILL.md`
+- Merging, shipping, deploying, or pushing to a branch that deploys: `.agents/skills/promote-through-staging/SKILL.md`
 - Adding or reviewing an agent tool that writes data, retries a side effect, or reports it is done: `.agents/skills/review-agent-tools/SKILL.md`
 - Writing tests for a change that crosses an API, database or job, or when tests pass but users still see wrong behavior: `.agents/skills/test-workflow-boundaries/SKILL.md`
 ```
@@ -58,12 +58,12 @@ Before you start one of these tasks, read the skill file and follow it:
 Which file each agent reads:
 
 - Codex, OpenCode and Cursor read `AGENTS.md`.
-- Gemini CLI reads `GEMINI.md`. To add `AGENTS.md`, set `"context": { "fileName": ["AGENTS.md", "GEMINI.md"] }` in `.gemini/settings.json`. Keep `GEMINI.md` in the list, or it stops loading.
-- Claude Code: put the line `@AGENTS.md` in the project's root `CLAUDE.md`, as plain text and not inside a code block. If your instructions live in `.claude/CLAUDE.md`, write `@../AGENTS.md` there instead. Claude Code v2.1.277 and later also reads `AGENTS.md` on its own, but only when there is no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the project or any folder above it. The import works either way.
+- Gemini CLI reads `GEMINI.md`. To add `AGENTS.md`, put `{ "context": { "fileName": ["AGENTS.md", "GEMINI.md"] } }` in `.gemini/settings.json`, or add the `context` key to the file you have. Keep `GEMINI.md` in the list, or it stops loading.
+- Claude Code: put the line `@AGENTS.md` in the project's root `CLAUDE.md`, as plain text and not inside a code block. If your instructions live in `.claude/CLAUDE.md`, write `@../AGENTS.md` there instead. Claude Code v2.1.277 and later also reads `AGENTS.md` on its own, but only when there is no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the project or any folder above it. Your own `~/.claude/CLAUDE.md` doesn't count. The import works either way.
 
-If Claude Code is your only agent and you installed the skills in `.claude/skills/`, you can name the skill instead of a path: "use the `promote-through-staging` skill".
+If Claude Code is your only agent and you installed the skills in `.claude/skills/` or `~/.claude/skills/`, you can name the skill instead of a path: "use the `promote-through-staging` skill".
 
-Leave `~/.claude/skills/` paths out of a file you commit. They only work on machines that have the skills installed.
+A file you commit should only name or link skills that every teammate has. Leave `~/.claude/skills/` paths out of it, and prefer a per-project install for shared repos.
 
 ## Contributing
 
