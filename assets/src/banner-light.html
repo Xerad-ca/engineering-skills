@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Render: 1280x320, deviceScaleFactor 2, transparent background, screenshot #frame -> ../banner-light.png -->
+<title>Engineering Skills banner (light)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  /* Xerad Brand Bible v1.0 tokens */
+  :root {
+    --bg: #FAFAF7;          /* Bone */
+    --surface: #FFFFFF;     /* Paper */
+    --ink: #111111;
+    --ink-soft: #2A2A28;
+    --ink-mid: #4A4A45;
+    --ink-muted: #6E6E68;
+    --ink-faint: #A0A098;
+    --rule: #E5E3DC;
+    --rule-strong: #C8C6BD;
+    --accent: #B8761F;      /* Amber */
+    --sans: 'Inter', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: transparent; }
+  body { -webkit-font-smoothing: antialiased; }
+
+  #frame {
+    position: relative;
+    width: 1280px;
+    height: 320px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--bg);
+    font-family: var(--sans);
+    color: var(--ink);
+  }
+  /* Hairline edge drawn above the bleeding sheet */
+  #frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--rule);
+    border-radius: 14px;
+    pointer-events: none;
+  }
+
+  .logo { position: absolute; left: 64px; top: 44px; height: 48px; width: auto; display: block; }
+
+  .words { position: absolute; left: 64px; bottom: 44px; }
+  h1 {
+    font-weight: 500;
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .line {
+    margin-top: 16px;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--ink-soft);
+  }
+
+  /* A page of a real SKILL.md, cropped by the frame */
+  .sheet {
+    position: absolute;
+    left: 800px;
+    top: 44px;
+    width: 560px;
+    height: 400px;
+    background: var(--surface);
+    border: 1.5px solid var(--rule);
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-size: 17px;
+    line-height: 26px;
+    color: var(--ink-muted);
+  }
+  .sheet .file {
+    padding: 0 28px;
+    height: 44px;
+    line-height: 44px;
+    font-size: 15px;
+    color: var(--ink-mid);
+    border-bottom: 1.5px solid var(--rule);
+  }
+  .sheet .body { position: relative; padding: 12px 28px; }
+  .sheet .body > div { white-space: pre; height: 26px; }
+  .fence { color: var(--ink-faint); }
+  .key { color: var(--ink-muted); }
+  .val { color: var(--ink); font-weight: 500; }
+  .txt { color: var(--ink-soft); }
+  .h { color: var(--ink); font-weight: 500; }
+  /* Amber margin mark: the description line is what makes an agent load the skill */
+  .mark { position: relative; }
+  .mark::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 3px;
+    width: 4px;
+    height: 20px;
+    background: var(--accent);
+  }
+</style>
+</head>
+<body>
+<div id="frame">
+  <!-- Xerad logo: logo-full-light.svg from the Xerad site (ink mark, for light surfaces), canvas rect omitted -->
+  <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" role="img" aria-label="Xerad">
+    <rect width="120" height="120" rx="18.75" fill="#111111"/>
+    <g fill="#FAFAF7">
+      <rect x="50.625" y="18.75" width="18.75" height="82.5" transform="rotate(45 60 60)"/>
+      <rect x="50.625" y="18.75" width="18.75" height="82.5" transform="rotate(-45 60 60)"/>
+    </g>
+    <rect x="90" y="52.5" width="15" height="15" fill="#B8761F" transform="rotate(45 97.5 60)"/>
+    <text x="144" y="82" font-family="'Inter', 'Segoe UI', sans-serif" font-weight="500" font-size="64" letter-spacing="-2.4" fill="#111111">Xerad</text>
+    <rect x="319" y="68" width="14" height="14" fill="#B8761F"/>
+  </svg>
+
+  <div class="words">
+    <h1>Engineering Skills</h1>
+    <p class="line">Agent skills for debugging, testing,<br>release review and ML work.</p>
+  </div>
+
+  <div class="sheet" aria-hidden="true">
+    <div class="file">SKILL.md</div>
+    <div class="body"><div><span class="fence">---</span></div><div><span class="key">name:</span> <span class="val">review-release-pipeline</span></div><div class="mark"><span class="key">description:</span> <span class="txt">Review CI/CD changes and release readiness when checks can be skipped</span></div><div><span class="fence">---</span></div><div> </div><div><span class="h"># Review Release Pipeline</span></div><div> </div><div><span class="txt">1. Identify the candidate commit, target environment</span></div></div>
+  </div>
+</div>
+</body>
+</html>
