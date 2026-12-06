@@ -6,13 +6,13 @@
 [![CI](https://github.com/Xerad-ca/engineering-skills/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/Xerad-ca/engineering-skills/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Agent skills are short checklists that an AI coding agent loads when a task matches. This repo has skills for debugging, testing, release review and ML work. They are written by [Xerad](https://xerad.ca).
+Agent skills are short checklists that an AI coding agent loads when a task matches. This repo has skills for debugging, testing, release review, ML work and checking an agent's answers. They are written by [Xerad](https://xerad.ca).
 
 ## Skills
 
 | Skill | Use it when |
 |---|---|
-| [check-conclusions](skills/check-conclusions/SKILL.md) | Someone asks a question, wants a recommendation or diagnosis, or faces a costly or hard-to-reverse decision, and the answer needs its facts, assumptions and risks marked. |
+| [check-conclusions](skills/check-conclusions/SKILL.md) | You are about to answer a question or recommend something, asked or not, especially a comparison, a diagnosis, or a costly, sensitive or hard-to-reverse decision. |
 | [close-pr-review-loop](skills/close-pr-review-loop/SKILL.md) | A reviewer posted findings, fixes were pushed since the last review, or someone asks to wrap up a PR with open review comments. |
 | [diagnose-container-runtime](skills/diagnose-container-runtime/SKILL.md) | A container fails to pull, start, take traffic, keep files, or reach a dependency. |
 | [evaluate-rag](skills/evaluate-rag/SKILL.md) | A RAG answer misses evidence or cites the wrong source, or you are comparing changes to chunking, indexing, reranking or context. |
