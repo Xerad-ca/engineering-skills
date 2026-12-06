@@ -12,6 +12,7 @@ body:
     attributes:
       label: Which skill?
       options:
+        - check-conclusions
         - close-pr-review-loop
         - diagnose-container-runtime
         - evaluate-rag
