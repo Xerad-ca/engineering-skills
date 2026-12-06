@@ -12,6 +12,7 @@ Agent skills are short checklists that an AI coding agent loads when a task matc
 
 | Skill | Use it when |
 |---|---|
+| [check-conclusions](skills/check-conclusions/SKILL.md) | Someone asks a question, wants a recommendation or diagnosis, or faces a costly or hard-to-reverse decision, and the answer needs its facts, assumptions and risks marked. |
 | [close-pr-review-loop](skills/close-pr-review-loop/SKILL.md) | A reviewer posted findings, fixes were pushed since the last review, or someone asks to wrap up a PR with open review comments. |
 | [diagnose-container-runtime](skills/diagnose-container-runtime/SKILL.md) | A container fails to pull, start, take traffic, keep files, or reach a dependency. |
 | [evaluate-rag](skills/evaluate-rag/SKILL.md) | A RAG answer misses evidence or cites the wrong source, or you are comparing changes to chunking, indexing, reranking or context. |
